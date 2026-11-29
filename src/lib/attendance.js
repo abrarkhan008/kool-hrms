@@ -37,8 +37,8 @@ export const STATUS = {
   A: { label: "Absent", short: "A", cls: "bg-red-100 text-red-700", paid: 0 },
   WO: {
     label: "Week Off",
-    short: "WO",
-    cls: "bg-slate-200 text-slate-600",
+    short: "Weekly off",
+    cls: "bg-purple-900 text-white",
     paid: 1,
   },
   HOL: {

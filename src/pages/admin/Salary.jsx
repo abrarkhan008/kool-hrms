@@ -107,7 +107,9 @@ export default function Salary() {
     [
       "Other add.",
       (r) =>
-        r.bike + r.bonus + r.other ? inr(r.bike + r.bonus + r.other) : "—",
+        r.bike + r.bonus + r.other + r.extraAdd
+          ? inr(r.bike + r.bonus + r.other + r.extraAdd)
+          : "—",
     ],
     ["Gross", (r) => <b>{inr(r.gross)}</b>],
     [
@@ -121,7 +123,10 @@ export default function Salary() {
     ],
     [
       "Other ded.",
-      (r) => (r.advance + r.otherDed ? inr(r.advance + r.otherDed) : "—"),
+      (r) =>
+        r.advance + r.otherDed + r.extraDed
+          ? inr(r.advance + r.otherDed + r.extraDed)
+          : "—",
     ],
     ["Net pay", (r) => <b className="text-brand">{inr(r.net)}</b>],
   ];
@@ -253,11 +258,15 @@ export default function Salary() {
                 <td className="td">{inr(t.otAmount)}</td>
                 <td className="td">{inr(t.nightStayAmt)}</td>
                 <td className="td">{inr(t.kpi)}</td>
-                <td className="td">{inr(t.bike + t.bonus + t.other)}</td>
+                <td className="td">
+                  {inr(t.bike + t.bonus + t.other + t.extraAdd)}
+                </td>
                 <td className="td">{inr(t.gross)}</td>
                 <td className="td">{inr(t.pf)}</td>
                 <td className="td">{inr(t.esi)}</td>
-                <td className="td">{inr(t.advance + t.otherDed)}</td>
+                <td className="td">
+                  {inr(t.advance + t.otherDed + t.extraDed)}
+                </td>
                 <td className="td text-brand">{inr(t.net)}</td>
                 <td className="td" />
               </tr>
@@ -298,6 +307,16 @@ function ExtrasModal({ r, mk, onClose, update, bikeAmt }) {
     setF({ ...r.inputs });
   }
   const set = (key, v) => setF((x) => ({ ...x, [key]: v }));
+  const addRow = (key) =>
+    setF((x) => ({ ...x, [key]: [...(x[key] || []), { label: "", amt: "" }] }));
+  const setRow = (key, i, field, v) =>
+    setF((x) => {
+      const a = [...(x[key] || [])];
+      a[i] = { ...a[i], [field]: v };
+      return { ...x, [key]: a };
+    });
+  const delRow = (key, i) =>
+    setF((x) => ({ ...x, [key]: (x[key] || []).filter((_, j) => j !== i) }));
   const save = () => {
     update((s) => {
       (s.payroll[mk] ||= {})[r.emp.id] = f;
@@ -446,6 +465,48 @@ function ExtrasModal({ r, mk, onClose, update, bikeAmt }) {
           <Num value={f.nightAmt} onChange={(v) => set("nightAmt", v)} />
         </Field>
       </div>
+
+      {[
+        ["addList", "Other additions (+)", "text-emerald-700"],
+        ["dedList", "Other deductions (−)", "text-red-600"],
+      ].map(([key, title, cls]) => (
+        <div key={key} className="mt-5 rounded-xl border border-slate-200 p-3">
+          <div className="mb-2 flex items-center justify-between">
+            <b className={cls}>{title}</b>
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => addRow(key)}
+            >
+              + Add row
+            </button>
+          </div>
+          {(f[key] || []).map((row, i) => (
+            <div key={i} className="mb-2 flex gap-2">
+              <input
+                className="input flex-1"
+                placeholder="Name e.g. Festival gift / Damage"
+                value={row.label || ""}
+                onChange={(e) => setRow(key, i, "label", e.target.value)}
+              />
+              <input
+                type="number"
+                className="input w-32"
+                placeholder="₹ amount"
+                value={row.amt ?? ""}
+                onChange={(e) => setRow(key, i, "amt", e.target.value)}
+              />
+              <button
+                type="button"
+                className="rounded px-2 text-red-500 hover:bg-red-50"
+                onClick={() => delRow(key, i)}
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+      ))}
     </Modal>
   );
 }

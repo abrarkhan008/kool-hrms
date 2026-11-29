@@ -97,7 +97,7 @@ export const DEPARTMENTS = [
   "Service",
   "Sales & Marketing",
   "Back End",
-  "General",
+  "Project",
 ];
 
 export const EMPTY_STATE = (withDemo = true) => ({

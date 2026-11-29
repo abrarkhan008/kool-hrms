@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Plus, Pencil, Trash2, Search, KeyRound } from "lucide-react";
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  Search,
+  KeyRound,
+  AlertTriangle,
+} from "lucide-react";
+import WarningLetter from "../../components/WarningLetter.jsx";
 import { useStore } from "../../lib/store.jsx";
 import { DEPARTMENTS } from "../../lib/defaults.js";
 import { sha256 } from "../../lib/auth.js";
@@ -40,6 +48,7 @@ export default function Employees() {
   const [edit, setEdit] = useState(null);
   const [isNew, setIsNew] = useState(false);
   const [err, setErr] = useState("");
+  const [warnEmp, setWarnEmp] = useState(null);
 
   const list = state.employees.filter((e) =>
     (e.name + e.id + e.designation).toLowerCase().includes(q.toLowerCase()),
@@ -212,6 +221,18 @@ export default function Employees() {
                   <Pencil size={16} />
                 </button>
                 <button
+                  title="Warning letter"
+                  className="rounded p-1.5 text-amber-600 hover:bg-amber-50"
+                  onClick={() => setWarnEmp(e)}
+                >
+                  <AlertTriangle size={16} />
+                  {(state.warnings?.[e.id] || []).length > 0 && (
+                    <span className="ml-0.5 text-xs font-bold">
+                      {state.warnings[e.id].length}
+                    </span>
+                  )}
+                </button>
+                <button
                   className="rounded p-1.5 text-red-500 hover:bg-red-50"
                   onClick={() => remove(e)}
                 >
@@ -227,7 +248,13 @@ export default function Employees() {
           </div>
         )}
       </Card>
-
+      {warnEmp && (
+        <WarningLetter
+          key={warnEmp.id}
+          emp={warnEmp}
+          onClose={() => setWarnEmp(null)}
+        />
+      )}
       <Modal
         open={!!edit}
         onClose={() => setEdit(null)}
@@ -407,6 +434,20 @@ export default function Employees() {
                 label="Active"
               />
             </div>
+            {!isNew && (
+              <div className="sm:col-span-2">
+                <button
+                  type="button"
+                  className="btn-ghost text-amber-700"
+                  onClick={() => {
+                    setWarnEmp(edit);
+                    setEdit(null);
+                  }}
+                >
+                  <AlertTriangle size={16} /> Warning letters for {edit.name}
+                </button>
+              </div>
+            )}
             {err && (
               <div className="text-sm text-red-600 sm:col-span-2">{err}</div>
             )}

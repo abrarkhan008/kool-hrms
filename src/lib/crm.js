@@ -1,6 +1,9 @@
 export const today = () => new Date().toLocaleDateString("en-CA");
 const AC = ["Split AC", "Cassette AC", "VRV", "VRF", "AHU", "Chiller"];
-
+const lastUpd = (r) =>
+  r.updates?.[0]
+    ? `${r.updates[0].date}: ${r.updates[0].note.slice(0, 40)}`
+    : "— no update —";
 export const MODULES = {
   enquiries: {
     title: "Enquiries / Leads",
@@ -75,8 +78,8 @@ export const MODULES = {
       { k: "capacity", l: "AC capacity / tonnage (e.g. 20 TR)" },
       { k: "startDate", l: "Start date", type: "date" },
       { k: "endDate", l: "Completion date", type: "date" },
-      { k: "supervisor", l: "Supervisor", emp: 1 },
-      { k: "technician", l: "Technician", emp: 1 },
+      { k: "supervisor", l: "Supervisor(s)", emp: 1, multi: 1 },
+      { k: "technician", l: "Technician(s)", emp: 1, multi: 1 },
       {
         k: "status",
         l: "Project status",
@@ -91,6 +94,7 @@ export const MODULES = {
     ],
     computed: {
       balance: ["Balance ₹", (r) => (+r.amount || 0) - (+r.paid || 0)],
+      lastUpdate: ["Last daily update", lastUpd],
     },
     cols: [
       "name",
@@ -99,6 +103,7 @@ export const MODULES = {
       "technician",
       "status",
       "progress",
+      "lastUpdate",
       "balance",
       "followUp",
     ],
@@ -115,7 +120,7 @@ export const MODULES = {
       { k: "phone", l: "Phone" },
       { k: "complaint", l: "Complaint / service request", type: "textarea" },
       { k: "acType", l: "AC type", opts: AC },
-      { k: "technician", l: "Technician assigned", emp: 1 },
+      { k: "technician", l: "Technician(s) assigned", emp: 1, multi: 1 },
       { k: "visitDate", l: "Service visit date", type: "date" },
       {
         k: "status",
@@ -135,6 +140,7 @@ export const MODULES = {
       },
       { k: "followUp", l: "Next follow-up date", type: "date" },
     ],
+    computed: { lastUpdate: ["Last daily update", lastUpd] },
     cols: [
       "customer",
       "phone",
@@ -142,6 +148,7 @@ export const MODULES = {
       "technician",
       "visitDate",
       "status",
+      "lastUpdate",
       "followUp",
     ],
   },
@@ -159,6 +166,7 @@ export const MODULES = {
       { k: "amount", l: "Contract amount (₹)", type: "number" },
       { k: "frequency", l: "Service schedule", opts: ["Monthly", "Quarterly"] },
       { k: "nextService", l: "Next preventive service date", type: "date" },
+      { k: "technician", l: "Technician(s)", emp: 1, multi: 1 },
       {
         k: "paymentStatus",
         l: "Payment status",
@@ -173,6 +181,7 @@ export const MODULES = {
       "amount",
       "frequency",
       "nextService",
+      "technician",
       "paymentStatus",
     ],
   },
@@ -305,17 +314,24 @@ const WMAP = {
   Completed: "Completed",
 };
 export function trackService(s, r) {
-  const t = String(r.technician || "")
-    .trim()
-    .toLowerCase();
-  const e =
-    t &&
-    (s.employees || []).find(
+  const names = String(r.technician || "")
+    .split(",")
+    .map((x) => x.trim().toLowerCase())
+    .filter(Boolean);
+  const techs = [];
+  names.forEach((t) => {
+    const e = (s.employees || []).find(
       (x) => x.id.toLowerCase() === t || x.name.toLowerCase() === t,
     );
+    if (e && !techs.some((y) => y.id === e.id)) techs.push(e);
+  });
   s.work ||= [];
-  const i = s.work.findIndex((w) => w.serviceId === r.id);
-  if (e) {
+  // remove work of technicians who are no longer assigned
+  s.work = s.work.filter(
+    (w) => w.serviceId !== r.id || techs.some((e) => e.id === w.empId),
+  );
+  techs.forEach((e) => {
+    const i = s.work.findIndex((w) => w.serviceId === r.id && w.empId === e.id);
     const old = i >= 0 ? s.work[i] : {};
     const w = {
       start: "",
@@ -327,7 +343,7 @@ export function trackService(s, r) {
       repeat: false,
       repeatBy: "",
       ...old,
-      id: old.id || "svc-" + r.id,
+      id: old.id || "svc-" + r.id + "-" + e.id,
       serviceId: r.id,
       empId: e.id,
       date: r.visitDate || old.date || today(),
@@ -337,7 +353,7 @@ export function trackService(s, r) {
     };
     if (i >= 0) s.work[i] = w;
     else s.work.push(w);
-  } else if (i >= 0) s.work.splice(i, 1);
+  });
 
   if (r.status === "Completed" && r.nextVisit && !r.spawned) {
     const list = (s.crm.services ||= []);

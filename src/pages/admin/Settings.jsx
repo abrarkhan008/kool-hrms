@@ -914,6 +914,35 @@ export default function Settings() {
           >
             <Upload size={16} /> Restore backup
           </button>
+          <select
+            className="input max-w-[220px]"
+            defaultValue=""
+            onChange={(e) => {
+              const k = e.target.value;
+              if (!k) return;
+              if (
+                !confirm(
+                  "Replace ALL current data with the backup of " +
+                    k.slice(12) +
+                    "?",
+                )
+              )
+                return;
+              localStorage.setItem("kool_hrms_v1", localStorage.getItem(k));
+              location.reload();
+            }}
+          >
+            <option value="">Restore auto-backup…</option>
+            {Object.keys(localStorage)
+              .filter((k) => k.startsWith("kool_backup_"))
+              .sort()
+              .reverse()
+              .map((k) => (
+                <option key={k} value={k}>
+                  {k.slice(12)}
+                </option>
+              ))}
+          </select>
           <button className="btn-ghost" onClick={demoAttendance}>
             <Sparkles size={16} /> Fill demo attendance
           </button>

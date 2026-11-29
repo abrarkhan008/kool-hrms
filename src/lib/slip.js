@@ -69,16 +69,19 @@ export function slipData(r, settings) {
     ["HRA", full(S.hraPct), r.hra],
     ["Conveyance Allowance", full(S.conveyancePct), r.conveyance],
     ["Special Allowance", full(spPct), r.special],
-    ["Petrol Allowance", null, r.bike],
+    ["Petrol 1st–15th", null, r.bike1],
+    ["Petrol 16th–end", null, r.bike - r.bike1],
     ["Overtime", null, r.otAmount],
     ["Night Stay", null, r.nightStayAmt],
     ["KPI / Bonus / Other", null, additional],
+    ...r.addList.map((x) => [x.label, null, x.amt]),
   ];
   const dl = [
     ["PF", r.pf],
     ["ESI", r.esi],
     ["Loan", r.advance],
     ["System Fine", r.otherDed],
+    ...r.dedList.map((x) => [x.label, x.amt]),
     ["Total Deductions", r.deductions, true],
   ];
   const n = Math.max(earn.length, dl.length);

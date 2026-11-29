@@ -19,6 +19,13 @@ export default function CrmModule({ mod }) {
   const emps = state.employees.filter((e) => e.active !== false);
   const empName = (id) =>
     state.employees.find((e) => e.id === id)?.name || id || "";
+  const empNames = (v) =>
+    String(v || "")
+      .split(",")
+      .map((x) => x.trim())
+      .filter(Boolean)
+      .map((x) => empName(x))
+      .join(", ");
   const empFieldKeys = Object.values(MODULES).flatMap((mm) =>
     mm.fields.filter((x) => x.emp).map((x) => x.k),
   );
@@ -28,18 +35,44 @@ export default function CrmModule({ mod }) {
         ...emps.map((e) => e.name),
         ...Object.values(state.crm || {})
           .flat()
-          .flatMap((r) => empFieldKeys.map((k) => empName(r[k]))),
+          .flatMap((r) =>
+            empFieldKeys.flatMap((k) =>
+              String(r[k] || "")
+                .split(",")
+                .map((x) => empName(x.trim())),
+            ),
+          ),
       ].filter(Boolean),
     ),
   ];
   const [q, setQ] = useState("");
   const [st, setSt] = useState("");
   const [f, setF] = useState(null);
+  const [u, setU] = useState({ note: "", progress: "", status: "" });
+  const hasLog = mod === "projects" || mod === "services";
+  const addUpdate = () => {
+    if (!u.note.trim()) return alert("Write today's update first");
+    const entry = {
+      date: today(),
+      at: new Date().toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      note: u.note.trim(),
+      progress: u.progress,
+      status: u.status,
+    };
+    const nf = { ...f, updates: [entry, ...(f.updates || [])] };
+    if (mod === "projects" && u.progress !== "") nf.progress = u.progress;
+    if (u.status) nf.status = u.status;
+    setF(nf);
+    setU({ note: "", progress: "", status: "" });
+  };
   const statusOpts = m.fields.find((x) => x.k === m.statusKey)?.opts || [];
 
   const text = (r) =>
     Object.entries(r)
-      .map(([k, v]) => (m.fields.find((x) => x.k === k)?.emp ? empName(v) : v))
+      .map(([k, v]) => (m.fields.find((x) => x.k === k)?.emp ? empNames(v) : v))
       .join(" ")
       .toLowerCase();
   const shown = list.filter(
@@ -111,7 +144,7 @@ export default function CrmModule({ mod }) {
   const cell = (r, k) => {
     if (m.computed?.[k]) return m.computed[k][1](r);
     const x = m.fields.find((y) => y.k === k);
-    if (x?.emp) return empName(r[k]);
+    if (x?.emp) return empNames(r[k]);
     if (k === m.statusKey)
       return (
         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs">
@@ -133,6 +166,49 @@ export default function CrmModule({ mod }) {
           ))}
         </select>
       );
+    if (x.multi) {
+      const picked = String(v)
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const setPicked = (arr) => setF({ ...f, [x.k]: arr.join(", ") });
+      return (
+        <div>
+          <div className="mb-2 flex flex-wrap gap-2">
+            {picked.map((n, i) => (
+              <span
+                key={i}
+                className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand"
+              >
+                {empName(n)}
+                <button
+                  type="button"
+                  className="text-sm leading-none"
+                  onClick={() => setPicked(picked.filter((_, j) => j !== i))}
+                >
+                  ×
+                </button>
+              </span>
+            ))}
+          </div>
+          <select
+            className="input"
+            value=""
+            onChange={(e) => {
+              const n = e.target.value;
+              if (n && !picked.includes(n)) setPicked([...picked, n]);
+            }}
+          >
+            <option value="">+ Add employee</option>
+            {emps.map((e) => (
+              <option key={e.id} value={e.name}>
+                {e.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      );
+    }
     if (x.emp)
       return (
         <input
@@ -266,7 +342,7 @@ export default function CrmModule({ mod }) {
                           className="rounded p-1.5 text-slate-500 hover:bg-slate-100"
                           title={m.report}
                           onClick={() =>
-                            makeReport(m, r, state.settings.company, empName)
+                            makeReport(m, r, state.settings.company, empNames)
                           }
                         >
                           <FileText size={16} />
@@ -327,6 +403,63 @@ export default function CrmModule({ mod }) {
               </label>
             ))}
           </div>
+          {hasLog && (
+            <div className="mt-5 rounded-xl border border-slate-200 p-4">
+              <div className="label">
+                Daily update · {today()} (press Save after adding)
+              </div>
+              <textarea
+                rows={2}
+                className="input"
+                placeholder="What was done today? Any problem? Next step?"
+                value={u.note}
+                onChange={(e) => setU({ ...u, note: e.target.value })}
+              />
+              <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                {mod === "projects" && (
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    className="input"
+                    placeholder="Progress % today"
+                    value={u.progress}
+                    onChange={(e) => setU({ ...u, progress: e.target.value })}
+                  />
+                )}
+                <select
+                  className="input"
+                  value={u.status}
+                  onChange={(e) => setU({ ...u, status: e.target.value })}
+                >
+                  <option value="">Status: no change</option>
+                  {statusOpts.map((o) => (
+                    <option key={o}>{o}</option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={addUpdate}
+                >
+                  Add today's update
+                </button>
+              </div>
+              {(f.updates || []).map((x, i) => (
+                <div
+                  key={i}
+                  className="mt-2 border-l-2 border-brand pl-3 text-sm"
+                >
+                  <b>{x.date}</b> <span className="text-slate-400">{x.at}</span>
+                  {x.progress !== "" && x.progress != null && (
+                    <span className="ml-2 text-brand">{x.progress}%</span>
+                  )}
+                  {x.status && <span className="ml-2">· {x.status}</span>}
+                  <div>{x.note}</div>
+                </div>
+              ))}
+            </div>
+          )}
           {f.history?.length > 0 && (
             <div className="mt-5">
               <div className="label">Tracking history</div>

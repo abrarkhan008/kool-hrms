@@ -22,6 +22,7 @@ import Work from "./pages/admin/Work.jsx";
 import Locations from "./pages/admin/Locations.jsx";
 import Bike from "./pages/admin/Bike.jsx";
 import Materials from "./pages/admin/Materials.jsx";
+import Stock from "./pages/admin/Stock.jsx";
 import CrmModule from "./pages/admin/CrmModule.jsx";
 import CrmDashboard from "./pages/admin/CrmDashboard.jsx";
 // import BikeDaily from "./pages/admin/BikeDaily.jsx";
@@ -96,6 +97,7 @@ export default function App() {
         <Route path="/work" element={<Work />} />
         <Route path="/locations" element={<Locations />} />
         <Route path="/materials" element={<Materials />} />
+        <Route path="/stock" element={<Stock />} />
         <Route path="/crm" element={<CrmDashboard />} />
         {Object.keys(MODULES).map((k) => (
           <Route

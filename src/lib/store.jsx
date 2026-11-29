@@ -69,6 +69,28 @@ export function StoreProvider({ children }) {
     } catch (e) {
       console.warn("Could not save", e);
     }
+    // automatic daily backup, keeps the last 7 days
+    try {
+      const bk = "kool_backup_" + new Date().toLocaleDateString("en-CA");
+      if (!localStorage.getItem(bk)) {
+        const c = state.settings.company;
+        const slim = {
+          ...state,
+          settings: {
+            ...state.settings,
+            company: { ...c, logo: "", logoLeft: "", logoRight: "" },
+          },
+        };
+        localStorage.setItem(bk, JSON.stringify(slim));
+        Object.keys(localStorage)
+          .filter((k) => k.startsWith("kool_backup_"))
+          .sort()
+          .slice(0, -7)
+          .forEach((k) => localStorage.removeItem(k));
+      }
+    } catch {
+      /* storage full, ignore */
+    }
   }, [state]);
 
   const login = useCallback((s) => {

@@ -31,6 +31,7 @@ import SyncAgent from "./SyncAgent.jsx";
 
 const NAV = [
   ["/", "Dashboard", LayoutDashboard],
+  ["/crm", "CRM Dashboard", Briefcase],
   ["/employees", "Employees", Users],
   ["/attendance", "Attendance", CalendarCheck],
   ["/leaves", "Leaves & Holidays", CalendarDays],
@@ -41,7 +42,7 @@ const NAV = [
   ["/work", "Work process", ClipboardList],
   ["/locations", "Live location", MapPin],
   ["/materials", "Materials", Package],
-  ["/crm", "CRM Dashboard", Briefcase],
+  ["/stock", "Stock & Ledger", Gauge],
   ["/crm/enquiries", "Enquiries / Leads", Target],
   ["/crm/customers", "Customers", Users],
   ["/crm/quotations", "Quotations", FileText],

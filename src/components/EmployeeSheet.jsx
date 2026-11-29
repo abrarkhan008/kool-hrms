@@ -9,7 +9,7 @@ import {
   STATUS,
 } from "../lib/attendance.js";
 import { todayKey, timeLabel, fmtHours, dayName } from "../lib/date.js";
-import { Card, StatusBadge, Pill } from "./ui.jsx";
+import { Card, StatusBadge, Pill, Tick } from "./ui.jsx";
 import TimeType from "./TimeType.jsx";
 import usePersist from "../lib/usePersist.js";
 
@@ -58,7 +58,7 @@ export default function EmployeeSheet({ mk }) {
       const r = { ...(day[emp.id] || {}) };
       if (value !== "" && value != null)
         r[field] =
-          field === "status"
+          field === "status" || field === "shoes" || field === "uniform"
             ? value
             : field === "ot"
               ? Number(value)
@@ -68,7 +68,20 @@ export default function EmployeeSheet({ mk }) {
       else delete day[emp.id];
       return s;
     });
-
+  // tick / cross / clear for every day of the month for this employee
+  const flagMonth = (field, val) =>
+    update((s) => {
+      for (const d of sum.days) {
+        if (d.date > todayKey()) continue; // skip future days
+        const day = (s.attendance[d.date] ||= {});
+        const r = { ...(day[emp.id] || {}) };
+        if (val) r[field] = val;
+        else delete r[field];
+        if (Object.keys(r).length) day[emp.id] = r;
+        else delete day[emp.id];
+      }
+      return s;
+    });
   const exp = async (kind) => {
     const x = await import("../lib/exporters.js");
     if (kind === "xlsx") x.employeeXlsx(state, emp.id, mk);
@@ -129,7 +142,7 @@ export default function EmployeeSheet({ mk }) {
         {msg && <p className="mt-2 text-sm text-emerald-600">{msg}</p>}
       </Card>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-10">
         {box("Present", sum.counts.P)}
         {box("Half day", sum.counts.HD)}
         {box("Absent", sum.counts.A)}
@@ -138,6 +151,18 @@ export default function EmployeeSheet({ mk }) {
         {box("Overtime", fmtHours(sum.otHours))}
         {box("Total hours", fmtHours(sum.hours))}
         {box("Paid days", sum.paidDays)}
+        {box(
+          "Shoes ✘ days",
+          sum.days.filter(
+            (d) => state.attendance[d.date]?.[emp.id]?.shoes === "N",
+          ).length,
+        )}
+        {box(
+          "Uniform ✘ days",
+          sum.days.filter(
+            (d) => state.attendance[d.date]?.[emp.id]?.uniform === "N",
+          ).length,
+        )}
       </div>
 
       <Card
@@ -155,6 +180,8 @@ export default function EmployeeSheet({ mk }) {
                   "Punch out",
                   "Hours",
                   "Overtime",
+                  "Shoes",
+                  "Uniform",
                   "Result",
                   "Override",
                 ].map((h, i) => (
@@ -163,6 +190,31 @@ export default function EmployeeSheet({ mk }) {
                     className={`th sticky top-0 bg-slate-100 ${i === 0 ? "left-0 z-30" : "z-20"}`}
                   >
                     {h}
+                    {(h === "Shoes" || h === "Uniform") && (
+                      <span className="ml-1 whitespace-nowrap normal-case">
+                        <button
+                          className="rounded bg-emerald-100 px-1 text-emerald-700"
+                          title="Tick all days"
+                          onClick={() => flagMonth(h.toLowerCase(), "Y")}
+                        >
+                          ✔all
+                        </button>{" "}
+                        <button
+                          className="rounded bg-red-100 px-1 text-red-700"
+                          title="Cross all days"
+                          onClick={() => flagMonth(h.toLowerCase(), "N")}
+                        >
+                          ✘all
+                        </button>{" "}
+                        <button
+                          className="rounded bg-slate-100 px-1 text-slate-500"
+                          title="Clear all"
+                          onClick={() => flagMonth(h.toLowerCase(), "")}
+                        >
+                          clear
+                        </button>
+                      </span>
+                    )}
                   </th>
                 ))}
               </tr>
@@ -214,6 +266,20 @@ export default function EmployeeSheet({ mk }) {
                           ev.target.value !== String(d.otHours || "") &&
                           setField(d.date, "ot", ev.target.value)
                         }
+                      />
+                    </td>
+                    <td className="td">
+                      <Tick
+                        value={state.attendance[d.date]?.[emp.id]?.shoes || ""}
+                        onChange={(v) => setField(d.date, "shoes", v)}
+                      />
+                    </td>
+                    <td className="td">
+                      <Tick
+                        value={
+                          state.attendance[d.date]?.[emp.id]?.uniform || ""
+                        }
+                        onChange={(v) => setField(d.date, "uniform", v)}
                       />
                     </td>
                     <td className="td">

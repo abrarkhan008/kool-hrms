@@ -1,7 +1,7 @@
 import { daysInMonth, round2 } from "./date.js";
 import { monthSummary } from "./attendance.js";
 import { score } from "./performance.js";
-
+import { bikeCalc } from "./bike.js";
 /**
  * Salary calculation for ONE employee for ONE month.
  * Every % and rule comes from Settings -> Salary, so the admin can change them anytime.
@@ -42,9 +42,20 @@ export function calcSalary(emp, mk, state) {
   );
   const nightStays = num(inp.nightStays);
   const nightStayAmt = ov("nightAmt", perDay * s.nightStayDays * nightStays);
-  const bike = num(inp.bike),
-    bonus = num(inp.bonus),
+  const bike1 = bikeCalc(state, emp, mk, "1").total || 0;
+  const bike2 = bikeCalc(state, emp, mk, "2").total || 0;
+  const bike =
+    inp.bike !== undefined && inp.bike !== "" ? num(inp.bike) : bike1 + bike2;
+  const bonus = num(inp.bonus),
     other = num(inp.other);
+  const cleanList = (a) =>
+    (Array.isArray(a) ? a : [])
+      .filter((x) => x && (Number(x.amt) || 0) !== 0)
+      .map((x) => ({ label: x.label || "Other", amt: Number(x.amt) || 0 }));
+  const addList = cleanList(inp.addList);
+  const dedList = cleanList(inp.dedList);
+  const extraAdd = addList.reduce((a, x) => a + x.amt, 0);
+  const extraDed = dedList.reduce((a, x) => a + x.amt, 0);
   const perf = score(emp, performance?.[mk]?.[emp.id]);
   const manual = performance?.[mk]?.[emp.id]?.pct;
   const kpiPct = !s.kpiEnabled
@@ -58,7 +69,8 @@ export function calcSalary(emp, mk, state) {
     inp.kpiAmt !== undefined && inp.kpiAmt !== ""
       ? num(inp.kpiAmt)
       : (earned * kpiPct) / 100;
-  const gross = earned + otAmount + nightStayAmt + bike + bonus + other + kpi;
+  const gross =
+    earned + otAmount + nightStayAmt + bike + bonus + other + kpi + extraAdd;
 
   // deductions
   const pfBase = s.pfCeilingOn ? Math.min(basic, s.pfCeiling) : basic;
@@ -86,7 +98,7 @@ export function calcSalary(emp, mk, state) {
       : lateFineAuto;
   const advance = num(inp.advance),
     otherDed = num(inp.otherDed) + lateFine;
-  const deductions = pf + esi + advance + otherDed;
+  const deductions = pf + esi + advance + otherDed + extraDed;
   const net = gross - deductions;
 
   return {
@@ -117,6 +129,8 @@ export function calcSalary(emp, mk, state) {
     nightStays,
     nightStayAmt,
     bike,
+    bike1,
+    bike2,
     bonus,
     other,
     kpi,
@@ -133,6 +147,10 @@ export function calcSalary(emp, mk, state) {
     pfOn,
     esiOn,
     inputs: inp,
+    addList,
+    dedList,
+    extraAdd,
+    extraDed,
   };
 }
 
@@ -161,6 +179,8 @@ export const totals = (rows) => {
     "advance",
     "otherDed",
     "deductions",
+    "extraAdd",
+    "extraDed",
     "net",
   ];
   const t = {};

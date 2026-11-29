@@ -58,7 +58,50 @@ export default function Materials() {
       });
       return s;
     });
-
+  // download everything you typed as an Excel-readable file
+  const downloadExcel = () => {
+    const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const head = [
+      "Date",
+      "Customer",
+      "Site",
+      "Tonnage",
+      "Material",
+      "Using",
+      "Need",
+      ...BEFORE.map(([, l]) => l),
+      "Foundation note",
+      ...AFTER.map(([, l]) => l),
+    ];
+    const rows = [];
+    jobs.forEach((j) => {
+      const items = j.items.length
+        ? j.items
+        : [{ name: "", used: "", need: "" }];
+      items.forEach((it) =>
+        rows.push([
+          j.date,
+          j.customer,
+          j.site,
+          j.tonnage,
+          it.name,
+          it.used,
+          it.need,
+          ...BEFORE.map(([k]) => (j.checks[k] ? "Yes" : "No")),
+          j.foundationNote,
+          ...AFTER.map(([k]) => (j.checks[k] ? "Yes" : "No")),
+        ]),
+      );
+    });
+    const csv =
+      "\uFEFF" + [head, ...rows].map((r) => r.map(q).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([csv], { type: "text/csv;charset=utf-8" }),
+    );
+    a.download = `materials-checklist-${todayKey()}.csv`;
+    a.click();
+  };
   const delJob = (id) => {
     if (!confirm("Delete this job?")) return;
     update((s) => {
@@ -73,13 +116,9 @@ export default function Materials() {
         title="Materials"
         sub="One card per job. Tick each step as you finish it."
       >
-        <a
-          className="btn-ghost"
-          href="/Kool_Aircon_HVAC_Material_Stock_Checklist_A4.pdf"
-          download
-        >
-          <Download size={16} /> Stock Checklist PDF
-        </a>
+        <button className="btn-ghost" onClick={downloadExcel}>
+          <Download size={16} /> Download Excel
+        </button>
         <button className="btn-primary" onClick={addJob}>
           <Plus size={16} /> New job
         </button>
