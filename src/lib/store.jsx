@@ -5,9 +5,11 @@ import {
   useMemo,
   useState,
   useCallback,
+  useRef,
 } from "react";
 import { EMPTY_STATE, DEFAULT_SETTINGS } from "./defaults.js";
 import { LOGOS } from "./logos.js";
+import { supabase } from "./supabase.js";
 
 /**
  * ALL data lives in this browser (localStorage) - there is no backend.
@@ -49,12 +51,79 @@ const withLogos = (st) => ({
   ...st,
   settings: { ...st.settings, company: { ...st.settings.company, ...LOGOS } },
 });
-
+// logos are big, so they are not sent to the cloud (they come from logos.js)
+const strip = (key, val) =>
+  key === "settings"
+    ? {
+        ...val,
+        company: { ...val.company, logo: "", logoLeft: "", logoRight: "" },
+      }
+    : val;
 const Ctx = createContext(null);
 export const useStore = () => useContext(Ctx);
 
 export function StoreProvider({ children }) {
   const [state, setState] = useState(() => withLogos(load()));
+  const synced = useRef({}); // last version of each key that is known to be in the cloud
+  const [ready, setReady] = useState(false);
+
+  const applyRemote = useCallback((rows) => {
+    const merged = {};
+    rows.forEach(({ key, value }) => {
+      merged[key] =
+        key === "settings"
+          ? { ...value, company: { ...value.company, ...LOGOS } }
+          : value;
+      synced.current[key] = JSON.stringify(strip(key, merged[key]));
+    });
+    setState((s) => ({ ...s, ...merged }));
+  }, []);
+
+  // 1) download everything once, 2) listen for live changes
+  useEffect(() => {
+    let ch;
+    (async () => {
+      const { data, error } = await supabase
+        .from("kv_store")
+        .select("key,value");
+      if (!error && data) applyRemote(data);
+      setReady(true);
+    })();
+    ch = supabase
+      .channel("kv-live")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "kv_store" },
+        (p) => {
+          if (p.new && p.new.key) applyRemote([p.new]);
+        },
+      )
+      .subscribe();
+    return () => supabase.removeChannel(ch);
+  }, [applyRemote]);
+
+  // upload anything that changed on this device
+  useEffect(() => {
+    if (!ready) return;
+    Object.keys(state).forEach((key) => {
+      const json = JSON.stringify(strip(key, state[key]));
+      if (synced.current[key] === json) return;
+      synced.current[key] = json;
+      supabase
+        .from("kv_store")
+        .upsert({
+          key,
+          value: JSON.parse(json),
+          updated_at: new Date().toISOString(),
+        })
+        .then(({ error }) => {
+          if (error) {
+            console.warn("sync failed", error);
+            delete synced.current[key]; // retry on the next change
+          }
+        });
+    });
+  }, [state, ready]);
   const [session, setSession] = useState(() => {
     try {
       return JSON.parse(sessionStorage.getItem("kool_session"));
