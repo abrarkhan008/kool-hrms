@@ -9,7 +9,7 @@ const ADMIN_USER = "Ayubkhan@1234";
 const ADMIN_PASS = "Bluestar@1234";
 
 export default function Login() {
-  const { state, login, update } = useStore();
+  const { state, login, update, syncMeta, refreshFromCloud } = useStore();
   const [tab, setTab] = useState("employee");
   const [u, setU] = useState("");
   const [p, setP] = useState("");
@@ -26,6 +26,9 @@ export default function Login() {
         login({ role: "admin", name: "Administrator" });
       else setErr("Wrong username or password");
     } else {
+      if (!syncMeta.ready) {
+        await refreshFromCloud();
+      }
       const emp = state.employees.find(
         (x) =>
           x.id.toLowerCase() === u.trim().toLowerCase() && x.active !== false,

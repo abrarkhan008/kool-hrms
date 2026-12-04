@@ -3,6 +3,7 @@ import { useStore } from "../lib/store.jsx";
 import { api, apiOn } from "../lib/api.js";
 import { todayKey, monthKey, addMonths } from "../lib/date.js";
 import { leaveDates } from "../lib/leaveReq.js";
+import { mergeById } from "../lib/syncEngine.js";
 
 export default function SyncAgent() {
   const { state, session, update } = useStore();
@@ -18,6 +19,7 @@ export default function SyncAgent() {
     const run = async () => {
       try {
         if (role === "employee") {
+          if (!localStorage.getItem("emp_token")) return;
           const today = todayKey();
           const rec = st.current.attendance[today]?.[empId];
           if (rec?.in)
@@ -37,9 +39,9 @@ export default function SyncAgent() {
               ...(me.settings || {}),
               admin: s.settings.admin,
             };
-            s.leaveReq = leaves;
-            s.notices = notes;
-            for (const l of leaves.filter((x) => x.status === "Approved"))
+            s.leaveReq = mergeById(s.leaveReq || [], leaves || []);
+            if (Array.isArray(notes) && notes.length) s.notices = notes;
+            for (const l of (s.leaveReq || []).filter((x) => x.status === "Approved" && x.empId === empId))
               for (const d of leaveDates(l, s.settings)) {
                 const r = ((s.attendance[d] ||= {})[empId] ||= {});
                 if (!r.status && !r.in) r.status = l.type;
@@ -62,12 +64,12 @@ export default function SyncAgent() {
               if (r.data.in && !rec.in) rec.in = r.data.in;
               if (r.data.out && !rec.out) rec.out = r.data.out;
             });
-            s.leaveReq = leaves;
+            s.leaveReq = mergeById(s.leaveReq || [], leaves || []);
             return s;
           });
         }
       } catch {
-        /* server asleep or offline: try again in 30 seconds */
+        /* server asleep or offline: Supabase handles sync */
       }
     };
     run();

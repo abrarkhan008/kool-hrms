@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Upload,
   Trash2,
@@ -9,6 +10,7 @@ import {
   MapPin,
   Plus,
   Save,
+  DatabaseBackup,
 } from "lucide-react";
 import EmployeeLogins from "../../components/EmployeeLogins.jsx";
 import { useStore } from "../../lib/store.jsx";
@@ -892,9 +894,12 @@ export default function Settings() {
       <EmployeeLogins />
       <Section
         title="Data & backup"
-        sub="Without a backend, data is stored in this browser only. Download a backup regularly."
+        sub="Automatic daily files save inside kool-hrms/daily-data/ and sync to Supabase."
       >
         <div className="flex flex-wrap gap-3">
+          <Link to="/backup" className="btn-primary">
+            <DatabaseBackup size={16} /> Open Cloud &amp; Daily Backup Center
+          </Link>
           <button className="btn-ghost" onClick={backup}>
             <Download size={16} /> Download backup
           </button>

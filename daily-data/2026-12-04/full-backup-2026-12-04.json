@@ -1,0 +1,1758 @@
+{
+  "version": 1,
+  "settings": {
+    "company": {
+      "name": "KOOL AIRCON",
+      "appName": "Staff Attendance & Payroll",
+      "tagline": "Air Conditioning Sales & Service",
+      "address": "Shop No.1, 1st Floor, 'C' Block, Rifah Complex, New Sayaji Rao Road, Mysore-570001",
+      "logo": "",
+      "logoLeft": "",
+      "logoRight": "",
+      "color": "#0e7490"
+    },
+    "timing": {
+      "otStart": "19:30",
+      "weekOffs": [
+        0,
+        1
+      ],
+      "dutyHours": 12,
+      "graceTime": "10:00",
+      "loginTime": "09:30",
+      "otEnabled": true,
+      "logoutTime": "19:00",
+      "halfDayHours": 4.5,
+      "minOtMinutes": 30
+    },
+    "leave": {
+      "clPerYear": 12,
+      "elPerYear": 14,
+      "clPerMonth": 1,
+      "elPerMonth": 1
+    },
+    "salary": {
+      "pfPct": 12.5,
+      "esiPct": 0.75,
+      "hraPct": 30,
+      "basicPct": 54,
+      "kpiSlabs": {
+        "Good": 5.5,
+        "Poor": 0,
+        "Average": 0,
+        "Excellent": 10.5
+      },
+      "daysBasis": "fixed30",
+      "pfCeiling": 15000,
+      "esiCeiling": 21000,
+      "kpiEnabled": true,
+      "pfCeilingOn": false,
+      "otMultiplier": 0.5,
+      "conveyancePct": 5,
+      "nightStayDays": 1,
+      "pfEmployerPct": 12,
+      "esiEmployerPct": 3.25
+    },
+    "holidays": [],
+    "admin": {
+      "passHash": "",
+      "username": "admin"
+    }
+  },
+  "employees": [
+    {
+      "id": "KAC001",
+      "pf": true,
+      "ctc": 19000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "MUHAMMED HUZAIF KHAN",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC002",
+      "pf": true,
+      "ctc": 25000,
+      "doj": "2025-04-01",
+      "esi": false,
+      "pin": "1234",
+      "dept": "General",
+      "name": "MOHAMMED SHARIFF AMEER",
+      "active": true,
+      "mobile": "",
+      "designation": "Manager"
+    },
+    {
+      "id": "KAC003",
+      "pf": true,
+      "ctc": 17000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Back End",
+      "name": "SREENIVASA RAO",
+      "active": true,
+      "mobile": "",
+      "designation": "Accounts Manager"
+    },
+    {
+      "id": "KAC004",
+      "pf": true,
+      "ctc": 18000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Sales & Marketing",
+      "name": "THYAGARAJ T G",
+      "active": true,
+      "mobile": "",
+      "designation": "Sales & Operation Head"
+    },
+    {
+      "id": "KAC005",
+      "pf": true,
+      "ctc": 20000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Back End",
+      "name": "TASLEEMA BANU",
+      "active": true,
+      "mobile": "",
+      "designation": "Back End Team"
+    },
+    {
+      "id": "KAC006",
+      "pf": true,
+      "ctc": 35000,
+      "doj": "2025-04-01",
+      "esi": false,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "IRFAN SHARIFF",
+      "active": true,
+      "mobile": "",
+      "designation": "Sr AC Technician"
+    },
+    {
+      "id": "KAC007",
+      "pf": true,
+      "ctc": 15000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Sales & Marketing",
+      "name": "AZHAR MOHAMMED KHAN",
+      "active": true,
+      "mobile": "",
+      "designation": "Sales & Marketing"
+    },
+    {
+      "id": "KAC008",
+      "pf": false,
+      "ctc": 12760,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Back End",
+      "name": "SABA",
+      "active": true,
+      "mobile": "",
+      "designation": "Back End Team"
+    },
+    {
+      "id": "KAC009",
+      "pf": false,
+      "ctc": 15000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "JAWADUR REHMAN",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC010",
+      "pf": true,
+      "ctc": 22000,
+      "doj": "2025-04-01",
+      "esi": false,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "AFZAN BAIG",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC011",
+      "pf": true,
+      "ctc": 20000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Sales & Marketing",
+      "name": "KUMAR",
+      "active": true,
+      "mobile": "",
+      "designation": "Project Engineer"
+    },
+    {
+      "id": "KAC012",
+      "pf": false,
+      "ctc": 15000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "ABDUL JABBAR",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC013",
+      "pf": true,
+      "ctc": 20000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "ADNAN AHMED",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC014",
+      "pf": false,
+      "ctc": 15000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "MAVIYA KHAN",
+      "active": true,
+      "mobile": "",
+      "designation": "Trainee"
+    },
+    {
+      "id": "KAC015",
+      "pf": false,
+      "ctc": 15000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "MOHAMMED SHAHID",
+      "active": true,
+      "mobile": "",
+      "designation": "Trainee"
+    },
+    {
+      "id": "KAC016",
+      "pf": true,
+      "ctc": 20000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "MOHAMMED ASIM RASHAD",
+      "active": true,
+      "mobile": "",
+      "designation": "Supervisor"
+    },
+    {
+      "id": "KAC017",
+      "pf": true,
+      "ctc": 19000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "MOHAMMED FARAZ",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC018",
+      "pf": false,
+      "ctc": 15000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "SYED AZHARUDDIN",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC019",
+      "pf": true,
+      "ctc": 25000,
+      "doj": "2025-04-01",
+      "esi": false,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "GOVINDA",
+      "active": true,
+      "mobile": "",
+      "designation": "Sr AC Technician"
+    },
+    {
+      "id": "KAC020",
+      "pf": true,
+      "ctc": 16000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "NAYAZ",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC021",
+      "pf": false,
+      "ctc": 13000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "MOHAMMED BILAL",
+      "active": true,
+      "mobile": "",
+      "designation": "Trainee"
+    },
+    {
+      "id": "KAC022",
+      "pf": true,
+      "ctc": 24000,
+      "doj": "2025-04-01",
+      "esi": false,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "SYED SADATH AHMED KHADRI",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC023",
+      "pf": false,
+      "ctc": 12000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "RIYAN",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC024",
+      "pf": true,
+      "ctc": 18000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "RAIYAN BAIG",
+      "active": true,
+      "mobile": "",
+      "designation": "AC Technician"
+    },
+    {
+      "id": "KAC025",
+      "pf": true,
+      "ctc": 15000,
+      "doj": "2025-04-01",
+      "esi": true,
+      "pin": "1234",
+      "dept": "Service",
+      "name": "MOHAMMED HASSAIN",
+      "active": true,
+      "mobile": "",
+      "designation": "Trainee"
+    },
+    {
+      "id": "KAC026",
+      "pf": true,
+      "ctc": 30000,
+      "doj": "2025-04-01",
+      "esi": false,
+      "pin": "1234",
+      "dept": "Back End",
+      "name": "SAMUEL SARGUNAM",
+      "active": true,
+      "mobile": "",
+      "designation": "HR & Operation Manager"
+    }
+  ],
+  "attendance": {
+    "2026-10-17": {
+      "KAC013": {
+        "in": "2026-10-16T21:20:00.000Z",
+        "status": "P"
+      }
+    },
+    "2026-10-26": {
+      "KAC001": {
+        "in": "2026-10-25T19:51:48.398Z",
+        "out": "2026-10-25T19:51:50.204Z"
+      }
+    },
+    "2026-11-01": {
+      "KAC001": {
+        "ot": 0
+      }
+    },
+    "2026-12-01": {
+      "KAC001": {
+        "in": "2026-12-01T04:00:00.000Z",
+        "out": "2026-12-01T13:30:00.000Z"
+      }
+    },
+    "2026-12-02": {
+      "KAC001": {
+        "in": "2026-12-02T00:55:00.000Z",
+        "out": "2026-12-02T14:05:00.000Z"
+      },
+      "KAC071": {
+        "in": "2026-12-02T10:53:03.109Z"
+      }
+    },
+    "2026-12-03": {
+      "KAC001": {
+        "in": "2026-12-03T00:30:00.000Z",
+        "out": "2026-12-02T22:43:00.000Z",
+        "status": "P"
+      }
+    },
+    "2026-12-04": {
+      "KAC001": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC002": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC003": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC004": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC005": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC006": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC007": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC008": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC009": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC010": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC011": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC012": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC013": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC014": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC015": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC016": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC017": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC018": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC019": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC020": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC021": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC022": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC023": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC024": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC025": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      },
+      "KAC026": {
+        "in": "2026-12-04T04:00:00.000Z",
+        "out": "2026-12-04T13:30:00.000Z",
+        "source": "admin-bulk",
+        "updatedAt": "2026-12-04T15:52:03.716Z",
+        "updatedBy": "admin",
+        "device": "Windows PC"
+      }
+    }
+  },
+  "payroll": {
+    "2026-10": {
+      "KAC026": {}
+    }
+  },
+  "payslips": {},
+  "performance": {
+    "2026-10": {
+      "KAC010": {
+        "scores": {
+          "jobs": 2,
+          "quality": 4
+        },
+        "remarks": ""
+      }
+    }
+  },
+  "auditLogs": [],
+  "lastMonth": "2026-10",
+  "bikeExtra": {
+    "2026-11-2": {
+      "KAC001": {
+        "maint": 6,
+        "advance": 3
+      },
+      "KAC002": {
+        "maint": 2,
+        "advance": 3
+      }
+    }
+  },
+  "materialJobs": [
+    {
+      "id": "mwpcv8lo",
+      "date": "2026-11-21",
+      "site": "",
+      "items": [
+        {
+          "name": "",
+          "need": "",
+          "used": ""
+        }
+      ],
+      "checks": {},
+      "tonnage": "",
+      "customer": "",
+      "foundationNote": ""
+    }
+  ],
+  "bike": {
+    "2026-11-24": {
+      "KAC001": {
+        "e": -0.2
+      }
+    },
+    "2026-11-25": {
+      "KAC001": {
+        "s": -0.2
+      }
+    }
+  },
+  "crm": {
+    "customers": [],
+    "enquiries": []
+  },
+  "stock": {
+    "txns": [],
+    "items": [
+      {
+        "id": "itmx2sxn6r",
+        "cat": "Tools",
+        "min": 0,
+        "code": "MAT-002",
+        "name": "",
+        "rate": 0,
+        "spec": "",
+        "unit": "Nos ",
+        "place": "",
+        "opening": "0445",
+        "remarks": ""
+      },
+      {
+        "id": "itmx2sx7r6",
+        "cat": "Spares",
+        "min": 0,
+        "code": "MAT-001",
+        "name": "",
+        "rate": 0,
+        "spec": "",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0,
+        "remarks": ""
+      },
+      {
+        "id": "itmx2sykq30",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Compressor - Split AC",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq31",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Compressor - Cassette/Ductable",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq32",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Compressor - Scroll (VRF/Chiller)",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq33",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Running capacitor",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq34",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Starting capacitor",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq35",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Indoor fan motor",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq36",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Outdoor fan motor",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq37",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Indoor PCB",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq38",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Outdoor PCB",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq39",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Remote controller",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq310",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Display board",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq311",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Room sensor",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq312",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Coil sensor",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq313",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Contactor",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq314",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Overload relay",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq315",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Thermostat",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq316",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Expansion valve / EEV",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq317",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Reversing (4-way) valve",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq318",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Filter drier",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq319",
+        "cat": "Spares",
+        "min": 0,
+        "name": "HP/LP pressure switch",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq320",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Blower wheel",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq321",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Drain pump",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq322",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Louver motor",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq323",
+        "cat": "Spares",
+        "min": 0,
+        "name": "Air filter",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq324",
+        "cat": "Gas & Refrigerant",
+        "min": 0,
+        "name": "Refrigerant R22",
+        "unit": "kg",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq325",
+        "cat": "Gas & Refrigerant",
+        "min": 0,
+        "name": "Refrigerant R32",
+        "unit": "kg",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq326",
+        "cat": "Gas & Refrigerant",
+        "min": 0,
+        "name": "Refrigerant R410A",
+        "unit": "kg",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq327",
+        "cat": "Gas & Refrigerant",
+        "min": 0,
+        "name": "Refrigerant R407C",
+        "unit": "kg",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq328",
+        "cat": "Gas & Refrigerant",
+        "min": 0,
+        "name": "Refrigerant R134a",
+        "unit": "kg",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq329",
+        "cat": "Gas & Refrigerant",
+        "min": 0,
+        "name": "Nitrogen cylinder",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq330",
+        "cat": "Gas & Refrigerant",
+        "min": 0,
+        "name": "Oxygen cylinder",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq331",
+        "cat": "Gas & Refrigerant",
+        "min": 0,
+        "name": "Acetylene / LPG cylinder",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq332",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Copper pipe 1/4 inch",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq333",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Copper pipe 3/8 inch",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq334",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Copper pipe 1/2 inch",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq335",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Copper pipe 5/8 inch",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq336",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Copper pipe 3/4 inch",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq337",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Armaflex insulation tube",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq338",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Armaflex sheet",
+        "unit": "sqm",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq339",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Drain pipe / hose",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq340",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "PVC pipe",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq341",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "GI duct sheet",
+        "unit": "kg",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq342",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Flexible duct",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq343",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Duct insulation",
+        "unit": "sqm",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq344",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Brazing rod",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq345",
+        "cat": "Copper & Piping",
+        "min": 0,
+        "name": "Brazing flux",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq346",
+        "cat": "Electrical",
+        "min": 0,
+        "name": "Power cable 2.5 sqmm",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq347",
+        "cat": "Electrical",
+        "min": 0,
+        "name": "Power cable 4 sqmm",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq348",
+        "cat": "Electrical",
+        "min": 0,
+        "name": "Control cable 4 core",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq349",
+        "cat": "Electrical",
+        "min": 0,
+        "name": "MCB",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq350",
+        "cat": "Electrical",
+        "min": 0,
+        "name": "Isolator / switch",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq351",
+        "cat": "Electrical",
+        "min": 0,
+        "name": "Starter",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq352",
+        "cat": "Electrical",
+        "min": 0,
+        "name": "Cable lugs",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq353",
+        "cat": "Electrical",
+        "min": 0,
+        "name": "Terminal block",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq354",
+        "cat": "Electrical",
+        "min": 0,
+        "name": "Wire sleeve / conduit",
+        "unit": "m",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq355",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Flare nuts",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq356",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Wall mounting bracket",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq357",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Outdoor stand",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq358",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Anti-vibration pad",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq359",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Teflon tape",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq360",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Insulation tape",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq361",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Cable ties",
+        "unit": "Pkt",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq362",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Pipe clamps",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq363",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Silicone sealant",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq364",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Screws / rawl plugs",
+        "unit": "Pkt",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq365",
+        "cat": "Consumables",
+        "min": 0,
+        "name": "Wiring tape",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq366",
+        "cat": "Maintenance / Chemicals",
+        "min": 0,
+        "name": "Coil cleaner chemical",
+        "unit": "L",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq367",
+        "cat": "Maintenance / Chemicals",
+        "min": 0,
+        "name": "Coil cleaning spray",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq368",
+        "cat": "Maintenance / Chemicals",
+        "min": 0,
+        "name": "Drain cleaning tablets",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq369",
+        "cat": "Maintenance / Chemicals",
+        "min": 0,
+        "name": "Compressor oil",
+        "unit": "L",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq370",
+        "cat": "Maintenance / Chemicals",
+        "min": 0,
+        "name": "Grease",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq371",
+        "cat": "Maintenance / Chemicals",
+        "min": 0,
+        "name": "Contact cleaner",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq372",
+        "cat": "Maintenance / Chemicals",
+        "min": 0,
+        "name": "Filter cleaning liquid",
+        "unit": "L",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq373",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Vacuum pump",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq374",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Manifold gauge set",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq375",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Flaring tool",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq376",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Pipe cutter",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq377",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Swaging tool",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq378",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Pipe bender",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq379",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Brazing torch",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq380",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Clamp meter",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq381",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Multimeter",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq382",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Digital thermometer",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq383",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Gas leak detector",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq384",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Drill machine",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq385",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Hammer drill",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq386",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Core cutting machine",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq387",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Spanner set",
+        "unit": "Set",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq388",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Allen key set",
+        "unit": "Set",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq389",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Screwdriver set",
+        "unit": "Set",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq390",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Torque wrench",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq391",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Ladder",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq392",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Gas weighing scale",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq393",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Jet pump / pressure washer",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq394",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Fin comb",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq395",
+        "cat": "Tools",
+        "min": 0,
+        "name": "Coil cleaning brush",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq396",
+        "cat": "Equipment / Instruments",
+        "min": 0,
+        "name": "Split AC unit (stock)",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq397",
+        "cat": "Equipment / Instruments",
+        "min": 0,
+        "name": "Cassette AC unit (stock)",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq398",
+        "cat": "Equipment / Instruments",
+        "min": 0,
+        "name": "Ductable AC unit (stock)",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq399",
+        "cat": "Equipment / Instruments",
+        "min": 0,
+        "name": "VRF outdoor unit",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq3100",
+        "cat": "Equipment / Instruments",
+        "min": 0,
+        "name": "VRF indoor unit",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq3101",
+        "cat": "Equipment / Instruments",
+        "min": 0,
+        "name": "AHU",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq3102",
+        "cat": "Equipment / Instruments",
+        "min": 0,
+        "name": "Chiller",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq3103",
+        "cat": "Safety",
+        "min": 0,
+        "name": "Safety gloves",
+        "unit": "Pair",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq3104",
+        "cat": "Safety",
+        "min": 0,
+        "name": "Safety goggles",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq3105",
+        "cat": "Safety",
+        "min": 0,
+        "name": "Safety helmet",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq3106",
+        "cat": "Safety",
+        "min": 0,
+        "name": "Safety shoes",
+        "unit": "Pair",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq3107",
+        "cat": "Safety",
+        "min": 0,
+        "name": "Safety belt",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      },
+      {
+        "id": "itmx2sykq3108",
+        "cat": "Safety",
+        "min": 0,
+        "name": "First-aid kit",
+        "unit": "Nos",
+        "place": "",
+        "opening": 0
+      }
+    ]
+  },
+  "dailyRating": {
+    "2026-11-30": {
+      "KAC051": {
+        "r": 10
+      }
+    }
+  },
+  "notices": [],
+  "work": [],
+  "leaveReq": [],
+  "locations": {
+    "KAC001": {
+      "on": false,
+      "acc": 46,
+      "lat": 12.5189139,
+      "lng": 76.9036359,
+      "site": "",
+      "time": "2026-10-17T17:06:55.273Z"
+    },
+    "KAC002": {
+      "on": false,
+      "acc": 10,
+      "lat": 12.5189834,
+      "lng": 76.9036139,
+      "site": "",
+      "time": "2026-10-17T17:20:07.649Z"
+    }
+  }
+}

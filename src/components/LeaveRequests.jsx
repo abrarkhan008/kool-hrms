@@ -1,5 +1,5 @@
 import { useStore } from "../lib/store.jsx";
-import { api } from "../lib/api.js";
+import { api, apiOn } from "../lib/api.js";
 import { prettyDate } from "../lib/date.js";
 import { leaveDates } from "../lib/leaveReq.js";
 import { Card, Pill } from "./ui.jsx";
@@ -11,7 +11,7 @@ const CLS = {
 };
 
 export default function LeaveRequests() {
-  const { state, update } = useStore();
+  const { state, update, pushGranularItem, recordAudit } = useStore();
   const list = [...(state.leaveReq || [])].sort(
     (a, b) =>
       (a.status === "Pending" ? 0 : 1) - (b.status === "Pending" ? 0 : 1),
@@ -19,29 +19,34 @@ export default function LeaveRequests() {
   const pending = list.filter((l) => l.status === "Pending").length;
 
   const decide = async (l, status) => {
-    if (!localStorage.getItem("admin_key")) {
-      const k = prompt("Enter the ADMIN_KEY you set in Render");
-      if (!k) return;
-      localStorage.setItem("admin_key", k);
-    }
-    try {
-      await api(`/api/leave/${l.id}`, {
+    const updatedLeave = { ...l, status, updatedAt: new Date().toISOString() };
+    update((s) => {
+      s.leaveReq = (s.leaveReq || []).map((x) =>
+        x.id === l.id ? updatedLeave : x,
+      );
+      if (status === "Approved")
+        for (const d of leaveDates(l, s.settings)) {
+          const rec = ((s.attendance[d] ||= {})[l.empId] ||= {});
+          rec.status = l.type;
+          rec.updatedAt = new Date().toISOString();
+          rec.updatedBy = "admin";
+        }
+      return s;
+    });
+    pushGranularItem(`leave_item:${l.id}`, updatedLeave);
+    recordAudit(`leave_${status.toLowerCase()}`, l.id, {
+      empId: l.empId,
+      empName: l.empName,
+      from: l.from,
+      to: l.to,
+    });
+
+    if (apiOn && localStorage.getItem("admin_key")) {
+      api(`/api/leave/${l.id}`, {
         method: "POST",
         admin: true,
         body: { status },
-      });
-      update((s) => {
-        s.leaveReq = (s.leaveReq || []).map((x) =>
-          x.id === l.id ? { ...x, status } : x,
-        );
-        if (status === "Approved")
-          for (const d of leaveDates(l, s.settings))
-            ((s.attendance[d] ||= {})[l.empId] ||= {}).status = l.type;
-        return s;
-      });
-    } catch (e) {
-      alert(e.message);
-      localStorage.removeItem("admin_key");
+      }).catch(() => {});
     }
   };
 

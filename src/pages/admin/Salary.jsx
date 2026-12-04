@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import {
   FileSpreadsheet,
   FileText,
@@ -6,10 +6,18 @@ import {
   SlidersHorizontal,
   Eye,
   Info,
+  Upload,
+  CloudUpload,
+  CheckCircle2,
+  Download,
+  Wallet,
+  TrendingUp,
+  Landmark,
+  Hourglass,
 } from "lucide-react";
 import { useStore } from "../../lib/store.jsx";
 import { calcAll, totals } from "../../lib/payroll.js";
-import { monthKey, monthLabel, inr, fmtHours } from "../../lib/date.js";
+import { monthKey, monthLabel, inr } from "../../lib/date.js";
 import {
   Card,
   PageHeader,
@@ -21,18 +29,29 @@ import {
   Stat,
 } from "../../components/ui.jsx";
 import { GRADE_CLS } from "../../lib/performance.js";
-import { Wallet, TrendingUp, Landmark, Hourglass } from "lucide-react";
 import { slipData, dmy } from "../../lib/slip.js";
 import { api, apiOn } from "../../lib/api.js";
-import { Download } from "lucide-react";
 import { bikeMonthAmount } from "../../lib/bike.js";
+import { parsePayslipUpload } from "../../lib/importers.js";
 
 const EDITABLE = ["Other add.", "PF", "ESI", "Other ded."];
 export default function Salary() {
-  const { state, update } = useStore();
+  const {
+    state,
+    update,
+    savePayslipsBatch,
+    savePayslipRecord,
+    triggerDailyFileBackup,
+    recordAudit,
+  } = useStore();
   const [mk, setMk] = useState(monthKey());
   const [editId, setEditId] = useState(null);
   const [viewId, setViewId] = useState(null);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [uploadPreview, setUploadPreview] = useState(null);
+  const [uploadErr, setUploadErr] = useState("");
+  const [banner, setBanner] = useState("");
+  const fileRef = useRef();
   const rows = useMemo(() => calcAll(mk, state), [mk, state]);
   const t = totals(rows);
   const partial = mk >= monthKey();
@@ -41,8 +60,11 @@ export default function Salary() {
     const x = await import("../../lib/exporters.js");
     if (kind === "xlsx") x.payrollXlsx(rows, state, mk);
     if (kind === "pdf") x.payrollPdf(rows, t, state.settings, mk);
-    if (kind === "slips")
+    if (kind === "slips") {
       x.slipPdf(rows, state.settings, `Salary_Slips_${mk}.pdf`);
+      await savePayslipsBatch(mk, rows, `Generated all salary slips (${mk})`);
+      setBanner(`All ${rows.length} payslips for ${monthLabel(mk)} saved to Cloud & today's daily file!`);
+    }
     if (kind === "full")
       (await import("../../lib/exportsBike.js")).fullReportPdf(state, mk);
   };
@@ -53,6 +75,72 @@ export default function Salary() {
       state.settings,
       `Salary_Slip_${r.emp.name.replace(/\s+/g, "_")}_${r.mk}.pdf`,
     );
+    savePayslipRecord(r.mk, r.emp.id, {
+      empId: r.emp.id,
+      empName: r.emp.name,
+      month: r.mk,
+      ctc: Math.round(r.ctc || 0),
+      paidDays: r.paidDays || 0,
+      earned: Math.round(r.earned || 0),
+      gross: Math.round(r.gross || 0),
+      deductions: Math.round(r.deductions || 0),
+      net: Math.round(r.net || 0),
+    });
+    triggerDailyFileBackup(`Downloaded payslip for ${r.emp.name} (${r.mk})`);
+  };
+  const syncAllPayslips = async () => {
+    await savePayslipsBatch(mk, rows, `Saved payslips for ${mk}`);
+    setBanner(`Saved ${rows.length} payslip records for ${monthLabel(mk)} to Supabase & today's daily file!`);
+  };
+  const onSelectPayslipFile = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadErr("");
+    try {
+      const res = await parsePayslipUpload(file, state.employees, mk);
+      setUploadPreview({ fileName: file.name, ...res });
+      setUploadOpen(true);
+    } catch (err) {
+      setUploadErr(err?.message || "Could not read payslip file");
+      setUploadOpen(true);
+    }
+    e.target.value = "";
+  };
+  const applyPayslipUpload = async () => {
+    if (!uploadPreview?.parsed?.length) return;
+    const now = new Date().toISOString();
+    update((s) => {
+      s.payroll ||= {};
+      s.payslips ||= {};
+      for (const item of uploadPreview.parsed) {
+        if (Object.keys(item.inputPatch).length) {
+          (s.payroll[item.month] ||= {})[item.emp.id] = {
+            ...(s.payroll[item.month]?.[item.emp.id] || {}),
+            ...item.inputPatch,
+          };
+        }
+        (s.payslips[item.month] ||= {})[item.emp.id] = {
+          ...(s.payslips[item.month]?.[item.emp.id] || {}),
+          empId: item.emp.id,
+          empName: item.emp.name,
+          month: item.month,
+          ...item.slipPatch,
+          updatedAt: now,
+          generatedBy: "upload",
+        };
+      }
+      return s;
+    });
+    recordAudit("payslip_upload", uploadPreview.fileName, {
+      count: uploadPreview.parsed.length,
+      month: mk,
+    });
+    await triggerDailyFileBackup(`Uploaded payslip file: ${uploadPreview.fileName}`);
+    setBanner(
+      `Imported ${uploadPreview.parsed.length} payslip rows & updated today's backup file!`,
+    );
+    setUploadOpen(false);
+    setUploadPreview(null);
   };
   const saveCell = (id, key, v) =>
     update((s) => {
@@ -138,6 +226,26 @@ export default function Salary() {
         sub="Calculated automatically from attendance, overtime, KPI and your salary rules in Settings."
       >
         <MonthPicker value={mk} onChange={setMk} />
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".xlsx,.csv,.json"
+          hidden
+          onChange={onSelectPayslipFile}
+        />
+        <button
+          className="btn-ghost"
+          onClick={() => {
+            setUploadErr("");
+            setUploadPreview(null);
+            setUploadOpen(true);
+          }}
+        >
+          <Upload size={16} /> Upload Payslips
+        </button>
+        <button className="btn-ghost" onClick={syncAllPayslips}>
+          <CloudUpload size={16} /> Save &amp; Backup Slips
+        </button>
         <button className="btn-ghost" onClick={() => exp("xlsx")}>
           <FileSpreadsheet size={16} /> Excel
         </button>
@@ -145,12 +253,22 @@ export default function Salary() {
           <FileText size={16} /> PDF
         </button>
         <button className="btn-ghost" onClick={() => exp("full")}>
-          <Files size={16} /> Full PDF (Bike + Salary + Bank)
+          <Files size={16} /> Full PDF
         </button>
         <button className="btn-primary" onClick={() => exp("slips")}>
           <Files size={16} /> All salary slips
         </button>
       </PageHeader>
+      {banner && (
+        <div className="mb-4 flex items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+          <span className="flex items-center gap-2">
+            <CheckCircle2 size={16} /> {banner}
+          </span>
+          <button className="text-xs underline" onClick={() => setBanner("")}>
+            Dismiss
+          </button>
+        </div>
+      )}
       {partial && (
         <div className="mb-4 flex items-start gap-2 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
           <Info size={18} className="mt-0.5 shrink-0" /> {monthLabel(mk)} is not
@@ -180,7 +298,65 @@ export default function Salary() {
         />
       </div>
       <Card pad={false}>
-        <div className="max-h-[70vh] overflow-auto">
+        {/* Mobile & Tablet Salary Cards */}
+        <div className="grid gap-3 p-4 md:hidden">
+          {rows.map((r) => (
+            <div
+              key={r.emp.id}
+              className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <div className="font-bold text-slate-900">{r.emp.name}</div>
+                  <div className="text-xs text-slate-400">
+                    {r.emp.id} · Paid {r.paidDays}/{r.basis} days
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-[11px] text-slate-400">Net Pay</div>
+                  <div className="text-base font-bold text-brand">{inr(r.net)}</div>
+                </div>
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-2.5 text-xs">
+                <div>
+                  <div className="text-slate-400">Earned</div>
+                  <div className="font-semibold">{inr(r.earned)}</div>
+                </div>
+                <div>
+                  <div className="text-slate-400">Gross</div>
+                  <div className="font-semibold">{inr(r.gross)}</div>
+                </div>
+                <div>
+                  <div className="text-slate-400">PF+ESI</div>
+                  <div className="font-semibold">{inr(r.pf + r.esi)}</div>
+                </div>
+              </div>
+              <div className="mt-3 flex justify-end gap-2 border-t border-slate-100 pt-2.5">
+                <button
+                  className="btn-ghost px-2.5 py-1 text-xs"
+                  onClick={() => setViewId(r.emp.id)}
+                >
+                  <Eye size={14} /> View Slip
+                </button>
+                <button
+                  className="btn-ghost px-2.5 py-1 text-xs"
+                  onClick={() => setEditId(r.emp.id)}
+                >
+                  <SlidersHorizontal size={14} /> Edit
+                </button>
+                <button
+                  className="btn-primary px-2.5 py-1 text-xs"
+                  onClick={() => dlSlip(r)}
+                >
+                  <Download size={14} /> PDF
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Salary Table */}
+        <div className="hidden max-h-[70vh] overflow-auto md:block">
           <table className="w-full">
             <thead>
               <tr>
@@ -291,6 +467,88 @@ export default function Salary() {
         onClose={() => setViewId(null)}
         settings={state.settings}
       />
+
+      <Modal
+        open={uploadOpen}
+        onClose={() => setUploadOpen(false)}
+        title="Upload Payslips / Payroll Sheet (.xlsx / .csv / .json)"
+        wide
+        footer={
+          <>
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => fileRef.current.click()}
+            >
+              <Upload size={15} /> Choose File
+            </button>
+            {uploadPreview?.parsed?.length > 0 && (
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={applyPayslipUpload}
+              >
+                Import {uploadPreview.parsed.length} Payslips &amp; Save Backup
+              </button>
+            )}
+          </>
+        }
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-slate-600">
+            Upload your payroll or payslip Excel/CSV/JSON file (columns like{" "}
+            <b>Emp ID, Name, Month, Paid Days, Bonus, Petrol, Loan, Net Pay</b>).
+            Data will sync to Supabase and save automatically into today&apos;s daily folder.
+          </p>
+          {uploadErr && (
+            <div className="rounded-xl bg-red-50 p-3 text-sm text-red-700">
+              {uploadErr}
+            </div>
+          )}
+          {uploadPreview && (
+            <div className="space-y-3">
+              <div className="flex flex-wrap gap-3 text-sm">
+                <span className="rounded-lg bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700">
+                  Matched: {uploadPreview.parsed.length} employees
+                </span>
+                {uploadPreview.skipped.length > 0 && (
+                  <span className="rounded-lg bg-amber-50 px-3 py-1.5 font-semibold text-amber-700">
+                    Skipped: {uploadPreview.skipped.length}
+                  </span>
+                )}
+              </div>
+              <div className="max-h-64 overflow-auto rounded-xl border border-slate-200">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr>
+                      <th className="th">Month</th>
+                      <th className="th">Employee</th>
+                      <th className="th">Paid Days</th>
+                      <th className="th">Net Pay</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {uploadPreview.parsed.slice(0, 50).map((r, i) => (
+                      <tr key={i}>
+                        <td className="td">{r.month}</td>
+                        <td className="td font-medium">
+                          {r.emp.name} ({r.emp.id})
+                        </td>
+                        <td className="td">{r.slipPatch.paidDays ?? "Auto"}</td>
+                        <td className="td font-semibold">
+                          {r.slipPatch.net !== undefined
+                            ? inr(r.slipPatch.net)
+                            : "Auto"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+      </Modal>
     </div>
   );
 }

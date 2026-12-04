@@ -41,7 +41,7 @@ const blank = (empId) => ({
 
 export default function WorkSheet({ empId = null }) {
   const admin = !empId;
-  const { state, update } = useStore();
+  const { state, update, pushGranularItem } = useStore();
   const [mk, setMk] = useState(monthKey());
   const [flt, setFlt] = useState("All");
   const [who, setWho] = useState("all");
@@ -86,16 +86,24 @@ export default function WorkSheet({ empId = null }) {
     return !!localStorage.getItem("admin_key");
   };
 
-  const push = async (rec) => {
+  const push = async (rec, deleted = false) => {
+    pushGranularItem(
+      `work_item:${rec.id}`,
+      deleted
+        ? { id: rec.id, _deleted: true, _deletedAt: new Date().toISOString() }
+        : { ...rec, updatedAt: new Date().toISOString() },
+    );
     if (!apiOn) return;
     try {
       const body = { ...rec, empName: name(rec.empId) };
       if (admin) {
-        if (!askKey()) return;
+        if (!localStorage.getItem("admin_key")) return;
         await api("/api/visit", { method: "POST", admin: true, body });
-      } else await api("/api/visit", { method: "POST", body });
-    } catch (e) {
-      alert("Saved here, but could not send to the server: " + e.message);
+      } else if (localStorage.getItem("emp_token")) {
+        await api("/api/visit", { method: "POST", body });
+      }
+    } catch {
+      /* synced via Supabase */
     }
   };
 
@@ -170,7 +178,8 @@ export default function WorkSheet({ empId = null }) {
       s.work = s.work.filter((x) => x.id !== w.id);
       return s;
     });
-    if (apiOn && askKey()) {
+    push(w, true);
+    if (apiOn && localStorage.getItem("admin_key")) {
       try {
         await api(`/api/visit/${w.id}`, { method: "DELETE", admin: true });
       } catch {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useStore } from "../lib/store.jsx";
-import { api } from "../lib/api.js";
+import { api, apiOn } from "../lib/api.js";
 import { todayKey, prettyDate } from "../lib/date.js";
 import { Card, Modal, Field, Pill } from "./ui.jsx";
 
@@ -11,7 +11,7 @@ const CLS = {
 };
 
 export default function LeaveRequest({ emp }) {
-  const { state, update } = useStore();
+  const { state, update, pushGranularItem } = useStore();
   const [open, setOpen] = useState(false);
   const [err, setErr] = useState("");
   const [f, setF] = useState({
@@ -26,21 +26,36 @@ export default function LeaveRequest({ emp }) {
     setErr("");
     if (f.to < f.from) return setErr("End date is before the start date");
     if (!f.reason.trim()) return setErr("Please write a reason");
-    try {
-      await api("/api/leave", {
+
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    const rec = {
+      id,
+      empId: emp.id,
+      empName: emp.name,
+      type: f.type,
+      from: f.from,
+      to: f.to,
+      reason: f.reason.trim(),
+      status: "Pending",
+      updatedAt: new Date().toISOString(),
+    };
+
+    // Save locally + push granularly to Supabase (works across all phones!)
+    update((s) => {
+      s.leaveReq = [rec, ...(s.leaveReq || [])];
+      return s;
+    });
+    pushGranularItem(`leave_item:${id}`, rec);
+
+    if (apiOn && localStorage.getItem("emp_token")) {
+      api("/api/leave", {
         method: "POST",
         body: { ...f, empName: emp.name },
-      });
-      const list = await api("/api/myleaves");
-      update((s) => {
-        s.leaveReq = list;
-        return s;
-      });
-      setOpen(false);
-      setF({ ...f, reason: "" });
-    } catch (e) {
-      setErr(e.message);
+      }).catch(() => {});
     }
+
+    setOpen(false);
+    setF({ ...f, reason: "" });
   };
 
   return (

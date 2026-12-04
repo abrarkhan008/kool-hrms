@@ -17,6 +17,7 @@ import Salary from "./pages/admin/Salary.jsx";
 import Performance from "./pages/admin/Performance.jsx";
 import Lookup from "./pages/admin/Lookup.jsx";
 import Settings from "./pages/admin/Settings.jsx";
+import BackupCenter from "./pages/admin/BackupCenter.jsx";
 import Punch from "./pages/employee/Punch.jsx";
 import Work from "./pages/admin/Work.jsx";
 import Locations from "./pages/admin/Locations.jsx";
@@ -92,6 +93,7 @@ export default function App() {
         <Route path="/performance" element={<Performance />} />
         <Route path="/lookup" element={<Lookup />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/backup" element={<BackupCenter />} />
         <Route path="/bike" element={<Bike />} />
         {/* <Route path="/bike-daily" element={<BikeDaily />} /> */}
         <Route path="/work" element={<Work />} />

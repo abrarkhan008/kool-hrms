@@ -106,6 +106,8 @@ export const EMPTY_STATE = (withDemo = true) => ({
   employees: withDemo ? DEMO_EMPLOYEES : [],
   attendance: {}, // attendance[date][empId] = { in, out, status }
   payroll: {}, // payroll[month][empId] = { nightStays, bike, bonus, other, advance, otherDed }
+  payslips: {}, // payslips[month][empId] = { ...savedSlipSnapshot }
   performance: {}, // performance[month][empId] = { scores:{}, remarks }
+  auditLogs: [], // recent audit entries
   lastMonth: monthKey(),
 });
